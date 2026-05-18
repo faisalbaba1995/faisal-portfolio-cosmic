@@ -8,9 +8,17 @@ const navLinks = [
   { href: '#contact', label: 'Contact' },
 ]
 
-export default function Navbar() {
+interface NavbarProps {
+  progress: number
+}
+
+export default function Navbar({ progress }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+
+  // Totality begins at ~0.65 progress
+  const inTotality = progress > 0.65
+  const navOpacity = inTotality ? Math.max(0.4, 1 - (progress - 0.65) * 2) : 1
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -29,34 +37,35 @@ export default function Navbar() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: '0 40px',
-        height: '68px',
-        background: scrolled ? 'rgba(2, 2, 2, 0.88)' : 'transparent',
-        backdropFilter: scrolled ? 'blur(20px)' : 'none',
-        borderBottom: scrolled ? '1px solid rgba(255,215,0,0.08)' : '1px solid transparent',
-        transition: 'all 0.4s ease',
+        padding: '0 36px',
+        height: '60px',
+        background: scrolled ? 'rgba(6, 10, 18, 0.7)' : 'transparent',
+        backdropFilter: scrolled ? 'blur(16px)' : 'none',
+        borderBottom: scrolled ? '1px solid rgba(240, 236, 230, 0.04)' : '1px solid transparent',
+        transition: 'all 0.5s ease',
+        opacity: navOpacity,
       }}
     >
       {/* Logo */}
       <a
         href="#"
+        className="mono"
         style={{
-          fontFamily: "'Space Mono', monospace",
-          fontWeight: 700,
-          fontSize: '1.1rem',
-          color: 'var(--solar-gold)',
-          letterSpacing: '0.1em',
-          textDecoration: 'none',
+          fontWeight: 500,
+          fontSize: '0.9rem',
+          color: inTotality ? 'var(--accent-bright)' : 'var(--accent)',
+          letterSpacing: '0.08em',
+          transition: 'color 0.5s ease',
         }}
       >
-        FHB<span style={{ color: 'rgba(255,215,0,0.35)', fontSize: '0.7rem', marginLeft: 2 }}>◉</span>
+        FHB
       </a>
 
       {/* Desktop Links */}
       <div
         style={{
           display: 'flex',
-          gap: '36px',
+          gap: '32px',
           alignItems: 'center',
         }}
         className="nav-desktop"
@@ -66,18 +75,15 @@ export default function Navbar() {
             key={link.href}
             href={link.href}
             style={{
-              fontFamily: "'Space Grotesk', sans-serif",
-              fontSize: '0.85rem',
-              fontWeight: 500,
-              color: 'rgba(255,255,255,0.65)',
+              fontSize: '0.78rem',
+              fontWeight: 400,
+              color: inTotality ? 'rgba(232, 228, 223, 0.4)' : 'rgba(240, 236, 230, 0.45)',
               letterSpacing: '0.06em',
               textTransform: 'uppercase',
-              textDecoration: 'none',
-              transition: 'color 0.25s ease',
-              position: 'relative',
+              transition: 'color 0.3s ease',
             }}
-            onMouseEnter={e => (e.currentTarget.style.color = 'var(--solar-gold)')}
-            onMouseLeave={e => (e.currentTarget.style.color = 'rgba(255,255,255,0.65)')}
+            onMouseEnter={e => (e.currentTarget.style.color = 'var(--text-primary)')}
+            onMouseLeave={e => (e.currentTarget.style.color = inTotality ? 'rgba(232, 228, 223, 0.4)' : 'rgba(240, 236, 230, 0.45)')}
           >
             {link.label}
           </a>
@@ -85,10 +91,10 @@ export default function Navbar() {
         <a
           href="/resume.pdf"
           download
-          className="btn-solar"
-          style={{ padding: '9px 22px', fontSize: '0.78rem' }}
+          className="btn-primary"
+          style={{ padding: '7px 18px', fontSize: '0.72rem' }}
         >
-          Resume ↓
+          Resume
         </a>
       </div>
 
@@ -100,8 +106,8 @@ export default function Navbar() {
           background: 'none',
           border: 'none',
           cursor: 'pointer',
-          color: 'var(--solar-gold)',
-          fontSize: '1.5rem',
+          color: 'var(--accent)',
+          fontSize: '1.3rem',
           padding: '8px',
         }}
         className="nav-hamburger"
@@ -116,15 +122,15 @@ export default function Navbar() {
           style={{
             position: 'fixed',
             inset: 0,
-            top: '68px',
-            background: 'rgba(2,2,2,0.97)',
+            top: '60px',
+            background: 'rgba(6, 10, 18, 0.92)',
             backdropFilter: 'blur(20px)',
             zIndex: 999,
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: '36px',
+            gap: '32px',
           }}
         >
           {navLinks.map(link => (
@@ -133,18 +139,16 @@ export default function Navbar() {
               href={link.href}
               onClick={() => setMenuOpen(false)}
               style={{
-                fontFamily: "'Space Grotesk', sans-serif",
-                fontSize: '1.5rem',
-                fontWeight: 700,
-                color: 'var(--corona-white)',
+                fontSize: '1.3rem',
+                fontWeight: 600,
+                color: 'var(--text-primary)',
                 letterSpacing: '0.04em',
-                textDecoration: 'none',
               }}
             >
               {link.label}
             </a>
           ))}
-          <a href="/resume.pdf" download className="btn-solar">Resume ↓</a>
+          <a href="/resume.pdf" download className="btn-primary">Resume ↓</a>
         </div>
       )}
 

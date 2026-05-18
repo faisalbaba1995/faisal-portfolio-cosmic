@@ -1,7 +1,6 @@
 /* ================================================================
-   COSMIC ECLIPSE — Global Design System
-   Base State: Solar Gold on Space Black
-   Eclipse State: Pure Black, activated on scroll
+   ECLIPSE PORTFOLIO — Observational Design System
+   Physically-informed palette. No gold excess. Documentary fidelity.
    ================================================================ */
 
 *, *::before, *::after {
@@ -11,27 +10,29 @@
 }
 
 :root {
-  /* === COLOR TOKENS === */
-  --solar-gold: #FFD700;
-  --deep-orange: #FF8C00;
-  --corona-white: #FFFFFF;
-  --space-black: #020202;
-  --pure-black: #000000;
-  --silver-glow: #F8FAFC;
+  /* ─── SKY ─── */
+  --sky-bright: #0D1117;
+  --sky-totality: #060A10;
 
-  /* Dynamic eclipse progress (0 = Sun, 1 = Eclipse) */
+  /* ─── UI TOKENS — PHASE RESPONSIVE ─── */
+  --accent: #C9C2B8;
+  --accent-bright: #E8E4DF;
+  --text-primary: #F0ECE6;
+  --text-secondary: rgba(240, 236, 230, 0.50);
+  --text-label: rgba(200, 194, 184, 0.60);
+
+  /* ─── PANELS ─── */
+  --panel-bg: rgba(6, 10, 18, 0.08);
+  --panel-border: rgba(240, 236, 230, 0.06);
+  --panel-blur: 10px;
+
+  /* ─── TAGS ─── */
+  --tag-border: rgba(200, 194, 184, 0.15);
+  --tag-text: rgba(200, 194, 184, 0.70);
+  --tag-bg: rgba(200, 194, 184, 0.05);
+
+  /* ─── SCROLL STATE ─── */
   --eclipse-progress: 0;
-
-  /* Derived colors */
-  --bg: color-mix(in srgb, var(--space-black) calc(100% - calc(var(--eclipse-progress) * 2%)), var(--pure-black));
-  --text-primary: var(--corona-white);
-  --text-muted: rgba(248, 250, 252, 0.55);
-  --gold: var(--solar-gold);
-  --gold-dim: rgba(255, 215, 0, 0.15);
-  --gold-border: rgba(255, 215, 0, 0.25);
-  --card-bg: rgba(255, 255, 255, 0.03);
-  --card-border: rgba(255, 215, 0, 0.12);
-  --nav-bg: rgba(2, 2, 2, 0.72);
 }
 
 html {
@@ -40,12 +41,14 @@ html {
 }
 
 body {
-  font-family: 'Space Grotesk', sans-serif;
-  background-color: var(--space-black);
-  color: var(--corona-white);
-  letter-spacing: 0.02em;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--sky-bright);
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
 }
 
 /* ================================================================
@@ -53,163 +56,72 @@ body {
    ================================================================ */
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
   letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 .mono {
-  font-family: 'Space Mono', monospace;
-}
-
-/* ================================================================
-   GOLD GRADIENT TEXT
-   ================================================================ */
-
-.gold-text {
-  background: linear-gradient(135deg, var(--solar-gold) 0%, var(--deep-orange) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-family: 'JetBrains Mono', monospace;
 }
 
 /* ================================================================
    SCROLLBAR
    ================================================================ */
 
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--pure-black); }
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: var(--solar-gold);
+  background: rgba(200, 194, 184, 0.25);
   border-radius: 2px;
 }
-
-/* ================================================================
-   GLASS CARD
-   ================================================================ */
-
-.glass-card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-radius: 16px;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
-}
-
-.glass-card:hover {
-  border-color: rgba(255, 215, 0, 0.4);
-  box-shadow: 0 0 40px -10px rgba(255, 215, 0, 0.2), 0 20px 50px -15px rgba(0, 0, 0, 0.6);
-}
-
-/* Diamond Ring border effect */
-.diamond-ring {
-  position: relative;
-}
-
-.diamond-ring::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: 17px;
-  background: conic-gradient(
-    from var(--angle, 0deg),
-    transparent 0deg,
-    rgba(255, 215, 0, 0.6) 60deg,
-    transparent 120deg,
-    transparent 180deg,
-    rgba(255, 215, 0, 0.6) 240deg,
-    transparent 300deg
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  padding: 1px;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-.diamond-ring:hover::before {
-  opacity: 1;
-  animation: spin-ring 3s linear infinite;
-}
-
-@keyframes spin-ring {
-  to { --angle: 360deg; }
-}
-
-@property --angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 194, 184, 0.45);
 }
 
 /* ================================================================
-   GOLD GLOW BUTTON
+   GLASS PANEL
    ================================================================ */
 
-.btn-solar {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 32px;
-  background: var(--solar-gold);
-  color: var(--pure-black);
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
-  font-size: 0.9rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  border-radius: 100px;
-  border: none;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+.glass-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(var(--panel-blur));
+  -webkit-backdrop-filter: blur(var(--panel-blur));
+  border-radius: 5px;
+}
+
+/* ================================================================
+   TEXT PROTECTION — local contrast for readability over eclipse
+   ================================================================ */
+
+.text-protected {
+  text-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.6),
+    0 0 20px rgba(0, 0, 0, 0.3),
+    0 0 60px rgba(0, 0, 0, 0.15);
+}
+
+.text-protected-strong {
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.8),
+    0 0 30px rgba(0, 0, 0, 0.5),
+    0 0 80px rgba(0, 0, 0, 0.2);
+}
+
+/* Local darkening vignette behind text blocks */
+.contrast-field {
   position: relative;
 }
-
-.btn-solar::after {
+.contrast-field::before {
   content: '';
   position: absolute;
-  inset: 0;
-  border-radius: 100px;
-  box-shadow: 0 0 0px 0px rgba(255, 215, 0, 0.5);
-  transition: box-shadow 0.3s ease;
-}
-
-.btn-solar:hover {
-  transform: translateY(-3px) scale(1.02);
-}
-
-.btn-solar:hover::after {
-  box-shadow: 0 0 40px 5px rgba(255, 215, 0, 0.35);
-}
-
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 13px 32px;
-  background: transparent;
-  color: var(--corona-white);
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 600;
-  font-size: 0.9rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  border-radius: 100px;
-  border: 1px solid var(--gold-border);
-  cursor: pointer;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(8px);
-}
-
-.btn-ghost:hover {
-  border-color: var(--solar-gold);
-  color: var(--solar-gold);
-  transform: translateY(-3px);
-  box-shadow: 0 0 20px rgba(255, 215, 0, 0.15);
+  inset: -20px -30px;
+  background: radial-gradient(ellipse, rgba(0,0,0,0.2) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 20px;
 }
 
 /* ================================================================
@@ -217,125 +129,141 @@ h1, h2, h3, h4, h5, h6 {
    ================================================================ */
 
 .section {
-  padding: 100px 0;
   position: relative;
+  padding: 120px 0;
+  min-height: 100vh;
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 32px;
 }
 
 .section-label {
-  font-family: 'Space Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--solar-gold);
-  letter-spacing: 0.2em;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-label);
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .section-title {
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 700;
-  line-height: 1.1;
-  margin-bottom: 24px;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.12;
+  margin-bottom: 20px;
+  color: var(--text-primary);
 }
 
 /* ================================================================
-   ORBITAL FLOAT ANIMATION
+   TAGS
    ================================================================ */
 
-@keyframes float-sin {
-  0%   { transform: translateY(0px); }
-  50%  { transform: translateY(-14px); }
-  100% { transform: translateY(0px); }
-}
-
-@keyframes float-sin-2 {
-  0%   { transform: translateY(-8px); }
-  50%  { transform: translateY(8px); }
-  100% { transform: translateY(-8px); }
-}
-
-@keyframes pulse-corona {
-  0%, 100% { opacity: 0.6; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.05); }
-}
-
-@keyframes slow-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes flare {
-  0%, 100% { opacity: 0.3; transform: scale(1); }
-  50% { opacity: 0.7; transform: scale(1.15); }
-}
-
-/* ================================================================
-   SKILL TAG
-   ================================================================ */
-
-.skill-tag {
+.tag {
   display: inline-block;
-  padding: 4px 14px;
-  border: 1px solid var(--gold-border);
-  border-radius: 100px;
-  font-size: 0.75rem;
+  padding: 4px 12px;
+  border: 1px solid var(--tag-border);
+  border-radius: 3px;
+  font-size: 0.72rem;
   font-weight: 500;
-  color: rgba(255, 215, 0, 0.85);
-  background: var(--gold-dim);
+  color: var(--tag-text);
+  background: var(--tag-bg);
   letter-spacing: 0.03em;
-  transition: all 0.2s ease;
+  font-family: 'JetBrains Mono', monospace;
+  transition: border-color 0.25s ease, color 0.25s ease;
 }
 
-.skill-tag:hover {
-  border-color: var(--solar-gold);
-  background: rgba(255, 215, 0, 0.2);
-  color: var(--solar-gold);
+.tag:hover {
+  border-color: rgba(232, 228, 223, 0.25);
+  color: var(--accent-bright);
 }
 
 /* ================================================================
-   TIMELINE DOT
+   BUTTONS
    ================================================================ */
 
-.timeline-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--solar-gold);
-  box-shadow: 0 0 20px rgba(255, 215, 0, 0.6), 0 0 40px rgba(255, 215, 0, 0.2);
-  flex-shrink: 0;
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  background: rgba(240, 236, 230, 0.08);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  border: 1px solid rgba(240, 236, 230, 0.12);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
 }
+
+.btn-primary:hover {
+  background: rgba(240, 236, 230, 0.14);
+  border-color: rgba(240, 236, 230, 0.25);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  border: 1px solid var(--panel-border);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-ghost:hover {
+  color: var(--text-primary);
+  border-color: rgba(240, 236, 230, 0.15);
+  transform: translateY(-2px);
+}
+
+/* ================================================================
+   LINKS
+   ================================================================ */
+
+a { text-decoration: none; color: inherit; }
 
 /* ================================================================
    NOISE TEXTURE OVERLAY
    ================================================================ */
 
-body::before {
+body::after {
   content: '';
   position: fixed;
   inset: 0;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
-  opacity: 0.025;
+  opacity: 0.018;
   pointer-events: none;
   z-index: 9999;
+  mix-blend-mode: overlay;
 }
-
-/* ================================================================
-   SCROLLED LINK HIGHLIGHT
-   ================================================================ */
-
-a { text-decoration: none; }
 
 /* ================================================================
    RESPONSIVE
    ================================================================ */
 
 @media (max-width: 768px) {
-  .section { padding: 72px 0; }
-  .section-title { font-size: clamp(1.75rem, 8vw, 2.5rem); }
+  .section { padding: 80px 0; }
+  .container { padding: 0 20px; }
+  .section-title { font-size: clamp(1.75rem, 8vw, 2.4rem); }
+  :root { --panel-blur: 6px; }
 }

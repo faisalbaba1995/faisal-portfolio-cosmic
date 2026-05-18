@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { useEclipseProgress } from './hooks/useEclipseProgress'
+import EclipseScene from './components/EclipseScene'
 import Navbar from './components/Navbar'
 import HeroSection from './components/HeroSection'
 import AboutSection from './components/AboutSection'
@@ -6,40 +7,28 @@ import ProjectsSection from './components/ProjectsSection'
 import SkillsSection from './components/SkillsSection'
 import ExperienceSection from './components/ExperienceSection'
 import ContactSection from './components/ContactSection'
-import EclipseOverlay from './components/EclipseOverlay'
-import ScrollToTop from './components/ScrollToTop'
 
 function App() {
-  const eclipseRef = useRef<number>(0)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY
-      const maxScroll = document.body.scrollHeight * 0.5
-      const progress = Math.min(scrollY / maxScroll, 1)
-      eclipseRef.current = progress
-      // Update CSS custom property for eclipse effect
-      document.documentElement.style.setProperty('--eclipse-progress', String(progress))
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  const { progress, phase, mouse, target } = useEclipseProgress()
 
   return (
-    <div style={{ background: 'var(--space-black)', minHeight: '100vh' }}>
-      <EclipseOverlay />
-      <Navbar />
-      <main>
-        <HeroSection />
-        <AboutSection />
-        <ProjectsSection />
-        <SkillsSection />
-        <ExperienceSection />
-        <ContactSection />
-      </main>
-      <ScrollToTop />
-    </div>
+    <>
+      {/* Layer 0: Fixed full-viewport eclipse canvas */}
+      <EclipseScene progress={progress} mouse={mouse} target={target} />
+
+      {/* Layer 1: Scrollable UI content */}
+      <div style={{ position: 'relative', zIndex: 1 }}>
+        <Navbar progress={progress} />
+        <main>
+          <HeroSection />
+          <AboutSection />
+          <ProjectsSection />
+          <SkillsSection />
+          <ExperienceSection />
+          <ContactSection />
+        </main>
+      </div>
+    </>
   )
 }
 
