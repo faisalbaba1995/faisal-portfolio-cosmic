@@ -6,27 +6,34 @@ export interface EclipsePhase {
   occlusion: number
 }
 
+export interface EclipseTarget {
+  sunX: number
+  sunY: number
+  zoom: number
+}
+
+// Totality ONLY at contact section (last ~15%)
 const PHASE_MAP: { maxProgress: number; name: EclipsePhase['name']; occlusion: [number, number] }[] = [
-  { maxProgress: 0.12, name: 'clean-sun', occlusion: [0, 0] },
-  { maxProgress: 0.18, name: 'first-contact', occlusion: [0, 0.08] },
-  { maxProgress: 0.35, name: 'partial', occlusion: [0.08, 0.45] },
-  { maxProgress: 0.50, name: 'deep-partial', occlusion: [0.45, 0.75] },
-  { maxProgress: 0.58, name: 'bailys-beads', occlusion: [0.75, 0.95] },
-  { maxProgress: 0.65, name: 'diamond-ring', occlusion: [0.95, 0.995] },
+  { maxProgress: 0.15, name: 'clean-sun', occlusion: [0, 0] },
+  { maxProgress: 0.25, name: 'first-contact', occlusion: [0, 0.06] },
+  { maxProgress: 0.50, name: 'partial', occlusion: [0.06, 0.40] },
+  { maxProgress: 0.68, name: 'deep-partial', occlusion: [0.40, 0.72] },
+  { maxProgress: 0.78, name: 'bailys-beads', occlusion: [0.72, 0.93] },
+  { maxProgress: 0.86, name: 'diamond-ring', occlusion: [0.93, 0.995] },
   { maxProgress: 1.00, name: 'totality', occlusion: [0.995, 1.0] },
 ]
 
-// Sun position targets per section (UV space: 0-1)
+// Sun position: starts RIGHT-UPPER on hero, drifts meaningfully between sections
 export const SECTION_TARGETS = [
-  { id: 'hero',       sunX: 0.50, sunY: 0.70, zoom: 1.00 },
-  { id: 'about',      sunX: 0.58, sunY: 0.75, zoom: 1.05 },
-  { id: 'projects',   sunX: 0.52, sunY: 0.68, zoom: 1.08 },
-  { id: 'skills',     sunX: 0.42, sunY: 0.72, zoom: 1.12 },
-  { id: 'experience', sunX: 0.48, sunY: 0.70, zoom: 1.08 },
-  { id: 'contact',    sunX: 0.50, sunY: 0.70, zoom: 1.06 },
+  { id: 'hero',       sunX: 0.64, sunY: 0.76, zoom: 1.00 },
+  { id: 'about',      sunX: 0.60, sunY: 0.73, zoom: 1.04 },
+  { id: 'projects',   sunX: 0.54, sunY: 0.70, zoom: 1.07 },
+  { id: 'skills',     sunX: 0.44, sunY: 0.74, zoom: 1.10 },
+  { id: 'experience', sunX: 0.48, sunY: 0.72, zoom: 1.06 },
+  { id: 'contact',    sunX: 0.50, sunY: 0.70, zoom: 1.04 },
 ]
 
-function getPhase(progress: number): EclipsePhase {
+export function getPhase(progress: number): EclipsePhase {
   let prev = 0
   for (const phase of PHASE_MAP) {
     if (progress <= phase.maxProgress) {
@@ -39,9 +46,8 @@ function getPhase(progress: number): EclipsePhase {
   return { name: 'totality', progress: 1, occlusion: 1 }
 }
 
-function getSectionTarget(progress: number) {
-  // Map progress to section index
-  const breakpoints = [0, 0.12, 0.25, 0.50, 0.62, 0.70]
+export function getSectionTarget(progress: number): EclipseTarget {
+  const breakpoints = [0, 0.15, 0.30, 0.55, 0.72, 0.86]
   let idx = 0
   for (let i = breakpoints.length - 1; i >= 0; i--) {
     if (progress >= breakpoints[i]) { idx = i; break }
@@ -50,7 +56,6 @@ function getSectionTarget(progress: number) {
   const start = breakpoints[idx]
   const end = idx < breakpoints.length - 1 ? breakpoints[idx + 1] : 1.0
   const t = Math.min((progress - start) / (end - start), 1)
-  // Smoothstep
   const st = t * t * (3 - 2 * t)
   const from = SECTION_TARGETS[idx]
   const to = SECTION_TARGETS[next]

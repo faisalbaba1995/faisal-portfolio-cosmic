@@ -16,9 +16,8 @@ export default function Navbar({ progress }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
-  // Totality begins at ~0.65 progress
-  const inTotality = progress > 0.65
-  const navOpacity = inTotality ? Math.max(0.4, 1 - (progress - 0.65) * 2) : 1
+  const inTotality = progress > 0.86
+  const navOpacity = inTotality ? Math.max(0.4, 1 - (progress - 0.86) * 3.2) : 1
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
